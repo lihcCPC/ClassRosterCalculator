@@ -1,0 +1,71 @@
+# ClassRosterCalculator
+
+課後照顧班簽到表統計工具 — 讀取 Word (.docx) 簽到簿，自動彙算每位教師的上班/下班節數與應核發金額。
+
+## 系統需求
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（8.0 或以上）
+- Windows 作業系統（WPF 僅支援 Windows）
+
+## 快速開始
+
+### 1. 取得原始碼
+
+```bash
+git clone https://github.com/<你的帳號>/ClassRosterCalculator.git
+cd ClassRosterCalculator
+```
+
+### 2. 還原套件 & 建置
+
+```bash
+dotnet restore
+dotnet build
+```
+
+### 3. 執行程式
+
+```bash
+dotnet run
+```
+
+或直接執行編譯後的 exe：
+
+```bash
+.\bin\Debug\net8.0-windows\ClassRosterCalculator.exe
+```
+
+## 使用方式
+
+1. 啟動程式後，功能下拉選單預設為「課照班簽到表統計」。
+2. 點擊 **選擇檔案** 按鈕，選取課後照顧班簽到簿的 `.docx` 檔案。
+3. 在 **上班節數單價** 與 **下班節數單價** 欄位輸入金額（整數，單位：元）。
+4. 點擊 **開始計算**，程式會解析文件中所有簽到表，並在下方 DataGrid 顯示結果。
+
+## 支援的文件格式
+
+程式會讀取 Word 文件中所有表格，每張表格須符合以下欄位格式：
+
+| 日期 | 星期 | 任課教師 | 簽到 | 簽退 | 核發節數 |
+|------|------|----------|------|------|----------|
+
+「核發節數」欄位支援以下格式：
+- `上班:3節下班:1節`
+- `上班:3節`
+- `下班:1節`
+
+## 專案結構
+
+```
+ClassRosterCalculator/
+├── ClassRosterCalculator.sln        # Solution 檔
+├── ClassRosterCalculator.csproj     # 專案檔 (.NET 8, WPF)
+├── App.xaml / App.xaml.cs           # Application 進入點
+├── MainWindow.xaml                  # UI 介面 (XAML)
+├── MainWindow.xaml.cs               # 主視窗邏輯 (Code-Behind)
+└── README.md
+```
+
+## 授權
+
+MIT License
