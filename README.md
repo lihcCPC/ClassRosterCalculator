@@ -12,7 +12,7 @@
 ### 1. 取得原始碼
 
 ```bash
-git clone https://github.com/<你的帳號>/ClassRosterCalculator.git
+git clone https://github.com/lihcCPC/ClassRosterCalculator.git
 cd ClassRosterCalculator
 ```
 
@@ -65,6 +65,27 @@ ClassRosterCalculator/
 ├── MainWindow.xaml.cs               # 主視窗邏輯 (Code-Behind)
 └── README.md
 ```
+
+## 推送到 GitHub
+
+如果你是第一次推送此專案到 GitHub，請按照以下步驟：
+
+### 步驟 1：在 GitHub 網站建立新的空白 Repository
+
+1. 前往 https://github.com/new
+2. Repository name 填入 `ClassRosterCalculator`
+3. **不要**勾選「Add a README file」或其他初始化選項（保持空白 repo）
+4. 點擊 **Create repository**
+
+### 步驟 2：推送本地程式碼
+
+本專案已設定好 git remote，在專案目錄執行：
+
+```bash
+git push -u origin master
+```
+
+如果提示輸入帳號密碼，請使用 [GitHub Personal Access Token](https://github.com/settings/tokens) 作為密碼。
 
 ## 授權
 
