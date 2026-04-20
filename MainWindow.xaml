@@ -48,15 +48,8 @@
         </StackPanel>
 
         <!-- 5. 結果顯示區 -->
-        <DataGrid Grid.Row="4" x:Name="DgResults" AutoGenerateColumns="False"
-                  IsReadOnly="True" CanUserAddRows="False" FontSize="14"
-                  HeadersVisibility="Column" AlternatingRowBackground="#F0F0F0">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="教師姓名" Binding="{Binding TeacherName}" Width="*"/>
-                <DataGridTextColumn Header="總上班節數" Binding="{Binding TotalMorningPeriods}" Width="*"/>
-                <DataGridTextColumn Header="總下班節數" Binding="{Binding TotalAfternoonPeriods}" Width="*"/>
-                <DataGridTextColumn Header="應核發總金額" Binding="{Binding TotalAmount, StringFormat=N0}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ResultsPanel"/>
+        </ScrollViewer>
     </Grid>
 </Window>
