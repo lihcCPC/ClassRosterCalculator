@@ -4,8 +4,9 @@
 
 ## 系統需求
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（8.0 或以上）
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)（開發 / 建置用）
 - Windows 作業系統（WPF 僅支援 Windows）
+- **使用者端**不需安裝 .NET（打包後為獨立執行檔）
 
 ## 快速開始
 
@@ -32,7 +33,32 @@ dotnet run
 或直接執行編譯後的 exe：
 
 ```bash
-.\bin\Debug\net8.0-windows\ClassRosterCalculator.exe
+.\bin\Debug\net10.0-windows\ClassRosterCalculator.exe
+```
+
+## 打包發布（給別人使用）
+
+打包後會產生獨立執行檔，對方電腦 **不需要安裝 .NET**，解壓後直接雙擊 exe 即可使用。
+
+### 一鍵打包（推薦）
+
+在專案目錄執行 PowerShell 腳本：
+
+```powershell
+.\publish.ps1
+```
+
+> 如果遇到執行原則限制，請先執行：
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> ```
+
+打包完成後，ZIP 檔案位於 `publish\ClassRosterCalculator-win-x64.zip`，直接傳給朋友即可。
+
+### 手動打包
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/win-x64
 ```
 
 ## 使用方式
@@ -59,10 +85,11 @@ dotnet run
 ```
 ClassRosterCalculator/
 ├── ClassRosterCalculator.sln        # Solution 檔
-├── ClassRosterCalculator.csproj     # 專案檔 (.NET 8, WPF)
+├── ClassRosterCalculator.csproj     # 專案檔 (.NET 10, WPF)
 ├── App.xaml / App.xaml.cs           # Application 進入點
 ├── MainWindow.xaml                  # UI 介面 (XAML)
 ├── MainWindow.xaml.cs               # 主視窗邏輯 (Code-Behind)
+├── publish.ps1                      # 一鍵打包腳本
 └── README.md
 ```
 
